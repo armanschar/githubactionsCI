@@ -1,0 +1,21 @@
+name: Alerta de subida a main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar el programa (opcional)
+        run: node app.js
+
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl -d "🚨 Se ha subido código a la rama main del repositorio ${{ github.repository }} por ${{ github.actor }}" ntfy.sh/devops-itla
